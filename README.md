@@ -110,6 +110,13 @@ autenticación con permisos de escritura. Esta configuración no desactiva la
 autenticación de tu cuenta ni guarda contraseñas en el repositorio.
 Cada plugin o servicio conectado puede tener sus propios requisitos de acceso.
 
+## Colaboradores y asistencia de IA
+
+Proyecto mantenido por [Bot-tesla369](https://github.com/Bot-tesla369), con
+contribuciones asistidas por **Claude (Anthropic)** y **Codex (OpenAI)**.
+La asistencia de IA se acredita en los commits correspondientes mediante
+`Co-Authored-By`.
+
 ## Licencias
 
 Consulta los avisos y las licencias de cada plugin y de sus recursos.
