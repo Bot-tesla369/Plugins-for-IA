@@ -1,0 +1,76 @@
+[
+  {
+    "file": "in-the-loop-idioms.pdf",
+    "url": "https://docs.voanews.eu/en-us-learn/2024/08/27/01000000-0aff-0242-8878-08dcc6c3d87f.pdf",
+    "resolved_url": "https://docs.voanews.eu/en-us-learn/2024/08/27/01000000-0aff-0242-8878-08dcc6c3d87f.pdf",
+    "bytes": 2260334,
+    "sha256": "2ebfc0b49b29a31720c8714724df2b07d355b449fee35819f1d349428b76dfbc",
+    "publisher_checksum_verified": false
+  },
+  {
+    "file": "english-wordnet-2025.xml.gz",
+    "url": "https://en-word.net/static/english-wordnet-2025.xml.gz",
+    "resolved_url": "https://en-word.net/downloads/english-wordnet-2025.xml.gz",
+    "bytes": 11363503,
+    "sha256": "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe",
+    "publisher_checksum_verified": false
+  },
+  {
+    "file": "wordnet-LICENSE.md",
+    "url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/2025-edition/LICENSE.md",
+    "resolved_url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/2025-edition/LICENSE.md",
+    "bytes": 19863,
+    "sha256": "672cc8b5663e8dc74c4b07a9dcf477193853575b119908fd3dc0aeeb60a9dbbb",
+    "publisher_checksum_verified": false
+  },
+  {
+    "file": "wordnet-WNDB_License.txt",
+    "url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/2025-edition/WNDB_License.txt",
+    "resolved_url": "https://raw.githubusercontent.com/globalwordnet/english-wordnet/2025-edition/WNDB_License.txt",
+    "bytes": 1740,
+    "sha256": "df30ec18fbabcdaf031b79ea026d3e6b959010cffe6dd7be9ac137822175b904",
+    "publisher_checksum_verified": false
+  },
+  {
+    "file": "freedict-eng-spa-2025.11.23.stardict.tar.xz",
+    "url": "https://download.freedict.org/dictionaries/eng-spa/2025.11.23/freedict-eng-spa-2025.11.23.stardict.tar.xz",
+    "resolved_url": "https://download.freedict.org/dictionaries/eng-spa/2025.11.23/freedict-eng-spa-2025.11.23.stardict.tar.xz",
+    "bytes": 3968796,
+    "sha256": "c9aa4d53a47f20d1b3d9f74c22da164852d317434ed902359917e01ec3183b91",
+    "publisher_checksum_verified": true
+  },
+  {
+    "file": "freedict-eng-spa-2025.11.23.src.tar.xz",
+    "url": "https://download.freedict.org/dictionaries/eng-spa/2025.11.23/freedict-eng-spa-2025.11.23.src.tar.xz",
+    "resolved_url": "https://download.freedict.org/dictionaries/eng-spa/2025.11.23/freedict-eng-spa-2025.11.23.src.tar.xz",
+    "bytes": 3715012,
+    "sha256": "dd724fb48c5701395c15d7d648a9e6f6b75d6ff4269e465dce6d3a292700198d",
+    "publisher_checksum_verified": true
+  },
+  {
+    "file": "freedict-spa-eng-0.3.1.stardict.tar.xz",
+    "url": "https://download.freedict.org/dictionaries/spa-eng/0.3.1/freedict-spa-eng-0.3.1.stardict.tar.xz",
+    "resolved_url": "https://download.freedict.org/dictionaries/spa-eng/0.3.1/freedict-spa-eng-0.3.1.stardict.tar.xz",
+    "bytes": 94784,
+    "sha256": "094a0df235c9b627ed1af0ef9fb5a265962bde963b67c21d623a269c39b9cb2d",
+    "publisher_checksum_verified": true
+  },
+  {
+    "file": "freedict-spa-eng-0.3.1.src.tar.xz",
+    "url": "https://download.freedict.org/dictionaries/spa-eng/0.3.1/freedict-spa-eng-0.3.1.src.tar.xz",
+    "resolved_url": "https://download.freedict.org/dictionaries/spa-eng/0.3.1/freedict-spa-eng-0.3.1.src.tar.xz",
+    "bytes": 121624,
+    "sha256": "7ad87dba7c9f8d2ff48ad822e8483792370ee98315982aa6a0932ea4fb511595",
+    "publisher_checksum_verified": true
+  },
+  {
+    "file": "roget-thesaurus.txt",
+    "url": "https://www.gutenberg.org/cache/epub/10681/pg10681.txt",
+    "error": "HTTP Error 503: Service Unavailable"
+  },
+  {
+    "file": "webster-unabridged.txt",
+    "url": "https://www.gutenberg.org/cache/epub/673/pg673.txt",
+    "error": "HTTP Error 503: Service Unavailable"
+  }
+]
