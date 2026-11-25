@@ -1,6 +1,6 @@
 # Marketplace de plugins para IA
 
-Catálogo personal de plugins para ChatGPT y Codex, mantenido en un único repositorio.
+Catálogo personal de plugins para ChatGPT, Codex y Claude, mantenido en un único repositorio.
 
 ## Plugins incluidos
 
@@ -9,7 +9,7 @@ Catálogo personal de plugins para ChatGPT y Codex, mantenido en un único repos
 | Learning with Brain | Seleccionar vocabulario en inglés, consultar diccionarios incluidos y preparar tarjetas de Anki. |
 | Plugin with Brain | Diseñar, revisar y mejorar plugins, habilidades e instrucciones para agentes de IA. |
 
-## Añadir el marketplace
+## Añadir el marketplace en ChatGPT y Codex
 
 En Complementos, abre Añadir → Añadir marketplace de plugins.
 
@@ -45,16 +45,33 @@ los archivos locales; no descarga las actualizaciones de GitHub.
 Después de añadir la fuente, elige e instala los plugins que quieras utilizar.
 Añadir el marketplace no instala automáticamente todos sus plugins.
 
+## Añadir el marketplace en Claude
+
+En la aplicación de escritorio, abre Plugins → Agregar → Agregar marketplace, usa
+`Bot-tesla369/Plugins-for-IA` como URL y pulsa Sincronizar. Después instala los
+plugins que quieras e inicia una sesión nueva.
+
+En Claude Code desde una terminal:
+
+```text
+/plugin marketplace add Bot-tesla369/Plugins-for-IA
+/plugin install learning-with-brain@plugins-ia
+/plugin install plugin-with-brain@plugins-ia
+```
+
 ## Estructura
 
 ```text
-.agents/plugins/marketplace.json  Catálogo generado
-plugins/                        Carpetas de los plugins
-scripts/actualizar_catalogo.py   Generador del catálogo
-README.md                       Esta guía
+.agents/plugins/marketplace.json   Catálogo generado para ChatGPT y Codex
+.claude-plugin/marketplace.json    Catálogo generado para Claude
+plugins/<plugin>/plugin.json       Manifiesto principal de cada plugin
+plugins/<plugin>/.claude-plugin/   Manifiesto generado para Claude
+plugins/<plugin>/skills/           Habilidades compartidas por todas las plataformas
+scripts/actualizar_catalogo.py     Generador de los catálogos
+README.md                          Esta guía
 ```
 
-En Dolphin, pulsa Ctrl+H para ver la carpeta oculta `.agents`.
+En Dolphin, pulsa Ctrl+H para ver las carpetas ocultas `.agents` y `.claude-plugin`.
 
 ## Añadir o actualizar plugins
 
@@ -70,8 +87,10 @@ python3 scripts/actualizar_catalogo.py
 ```
 
 El generador incluye todas las carpetas válidas de `plugins/` y reemplaza las
-entradas del catálogo. No edites sus entradas manualmente si vas a regenerarlo.
-Si encuentra un manifiesto inválido o nombres duplicados, no actualiza el catálogo.
+entradas de ambos catálogos. No edites sus entradas manualmente si vas a regenerarlos.
+En el manifiesto de Claude de cada plugin copia `name`, `version`, `description`
+y `license` desde el manifiesto principal; conserva los demás campos que añadas.
+Si encuentra un manifiesto inválido o nombres duplicados, no actualiza los catálogos.
 No valida por completo la implementación de cada plugin.
 
 5. Revisa los cambios en VS Code, crea un commit y sincroniza con GitHub.
@@ -80,6 +99,8 @@ No valida por completo la implementación de cada plugin.
 
 El script no se ejecuta solo, no publica en GitHub ni instala plugins.
 Modificar únicamente el contenido de un plugin no suele cambiar su entrada del catálogo.
+Para que Claude detecte una actualización de un plugin ya instalado, sube su
+`version` en el manifiesto principal y vuelve a ejecutar el script.
 
 ## Acceso y autenticación
 
@@ -98,3 +119,4 @@ Que el repositorio sea público no otorga por sí solo una licencia general sobr
 
 - [Crear y mantener un marketplace](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
 - [Registrar y actualizar fuentes](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
+- [Marketplaces de plugins en Claude Code](https://code.claude.com/docs/en/plugin-marketplaces)

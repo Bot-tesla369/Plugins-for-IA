@@ -1,0 +1,9 @@
+{
+  "name": "plugin-with-brain",
+  "version": "0.1.1",
+  "description": "A modular toolkit for designing, creating, evaluating, and optimizing AI plugins, skills, and agents through specialized instructions, structured context, and knowledge resources.",
+  "license": "UNLICENSED",
+  "author": {
+    "name": "Bot-tesla369"
+  }
+}
