@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- Añadido [ESTRUCTURA.md](ESTRUCTURA.md): mapa, flujo de cambios, cuidados y desajustes sin corregir.
+- Verificación sobre `18f5174`: 5/5 pruebas de Python y 1/1 de `plan-usage` (en una copia); generador sin cambios en los catálogos; `claude plugin validate` aprobó los tres plugins y el marketplace; 8 SHA-256 de diccionarios coinciden; `claude plugin list` muestra los tres habilitados. Repositorio público. Codex y las apps: sin comprobar.
 - Acceso a GitHub configurado por el usuario con `gh` (resuelve el push pendiente). `main` subido en `8c39b1d`.
 - Instalado `plan-usage@plugins-ia` 0.1.0 desde GitHub. Verificación: en una sesión nueva `claude -p`, `/uso` devolvió datos reales. Barras en la app: sin comprobar.
 - `git push` sin completar: HTTPS pide credenciales (diálogo de KDE) y GitHub rechazó la clave SSH probada. Pendiente: configurar el acceso, subir `main` e instalar `plan-usage`.
