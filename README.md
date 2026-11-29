@@ -124,6 +124,8 @@ Que el repositorio sea público no otorga por sí solo una licencia general sobr
 
 ## Documentación
 
+- [Continuidad del proyecto](llm-wiki/README.md)
+- [Skill local de prueba](.agents/skills/creator-skill/SKILL.md): prueba de descubrimiento local; no forma parte del marketplace.
 - [Crear y mantener un marketplace](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
 - [Registrar y actualizar fuentes](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
 - [Marketplaces de plugins en Claude Code](https://code.claude.com/docs/en/plugin-marketplaces)
