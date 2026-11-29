@@ -8,6 +8,7 @@ Catálogo personal de plugins para ChatGPT, Codex y Claude, mantenido en un úni
 | --- | --- |
 | Learning with Brain | Seleccionar vocabulario en inglés, consultar diccionarios incluidos y preparar tarjetas de Anki. |
 | Plugin with Brain | Diseñar, revisar y mejorar plugins, habilidades e instrucciones para agentes de IA. |
+| Plan Usage (solo Claude Code) | Ver cuánto queda de los límites de 5 horas y semanal, y cuándo se restablecen. |
 
 ## Añadir el marketplace en ChatGPT y Codex
 
@@ -49,15 +50,64 @@ Añadir el marketplace no instala automáticamente todos sus plugins.
 
 En la aplicación de escritorio, abre Plugins → Agregar → Agregar marketplace, usa
 `Bot-tesla369/Plugins-for-IA` como URL y pulsa Sincronizar. Después instala los
-plugins que quieras e inicia una sesión nueva.
+plugins que quieras e inicia una sesión nueva. Si aparece **Agregar a esta
+computadora**, púlsalo para descargar el plugin en este equipo.
 
-En Claude Code desde una terminal:
+Si ya los tenías instalados y solo aparecen como **Agregado**, quita antes el
+marketplace local (también desinstala sus plugins) y reinicia la app:
+
+```bash
+claude plugin marketplace remove plugins-ia
+```
+
+Alternativa solo para este equipo, desde Claude Code (no añade nada a tu cuenta):
 
 ```text
 /plugin marketplace add Bot-tesla369/Plugins-for-IA
 /plugin install learning-with-brain@plugins-ia
 /plugin install plugin-with-brain@plugins-ia
 ```
+
+## Mod Plan Usage
+
+Muestra sobre el cuadro de mensaje el porcentaje usado de cada límite y el tiempo
+que falta para que se restablezca, en la hora local. Es un mod de Claude Code
+(terminal y pestaña Code de la app); no funciona en ChatGPT, Codex ni en el chat de
+claude.ai.
+
+```bash
+claude plugin install plan-usage@plugins-ia
+```
+
+Después abre una sesión nueva. Escribe `/uso` para ver el detalle y
+`/uso ocultar` para quitar las barras.
+
+- Los datos aparecen tras la primera respuesta de Claude y requieren una suscripción.
+- Se actualizan con cada respuesta; la cuenta atrás, cada minuto. El consumo hecho
+  en otros dispositivos se refleja con la siguiente respuesta.
+- Para probar cambios: `claude plugin validate plugins/Plan-Usage` y
+  `claude plugin test plugins/Plan-Usage`.
+
+## Skills sueltas (sin plugin)
+
+Cada skill se escribe una sola vez en `.agents/skills/<nombre>/`, que leen ChatGPT y
+Codex. Para Claude Code, crea un enlace simbólico desde la raíz del repositorio:
+
+```bash
+ln -s ../../.agents/skills/<nombre> .claude/skills/<nombre>
+```
+
+Así aparecen al trabajar dentro de este repositorio. Para usar una en todos tus
+proyectos de este equipo, enlázala también en tus skills personales (ejecuta desde
+la raíz del repositorio):
+
+```bash
+ln -s "$PWD/.agents/skills/<nombre>" ~/.claude/skills/<nombre>
+```
+
+El enlace usa el mismo archivo, por lo que no hay copias que mantener. Si mueves el
+repositorio, hay que recrearlo. No sube la skill a tu cuenta de claude.ai ni la
+lleva a otros dispositivos.
 
 ## Estructura
 
@@ -67,6 +117,9 @@ En Claude Code desde una terminal:
 plugins/<plugin>/plugin.json       Manifiesto principal de cada plugin
 plugins/<plugin>/.claude-plugin/   Manifiesto generado para Claude
 plugins/<plugin>/skills/           Habilidades compartidas por todas las plataformas
+plugins/<mod>/hooks/               Código de un mod de Claude Code
+.agents/skills/<skill>/            Skills sueltas
+.claude/skills/<skill>             Enlace a la skill suelta para Claude Code
 scripts/actualizar_catalogo.py     Generador de los catálogos
 README.md                          Esta guía
 ```
@@ -77,7 +130,8 @@ En Dolphin, pulsa Ctrl+H para ver las carpetas ocultas `.agents` y `.claude-plug
 
 1. Crea o copia cada plugin dentro de `plugins/`.
 2. Cada carpeta debe contener `plugin.json` o `.codex-plugin/plugin.json`.
-   Si existen ambos, el generador lee primero el manifiesto raíz.
+   Si existen ambos, el generador lee primero el manifiesto raíz. Una carpeta que
+   solo tenga `.claude-plugin/plugin.json` se publica únicamente para Claude.
 3. El campo `name` debe ser único, en minúsculas y separado por guiones.
 4. Ejecuta:
 

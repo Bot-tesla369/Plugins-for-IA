@@ -2,6 +2,20 @@
 
 ## 2026-11-29
 
+- `git push` sin completar: HTTPS pide credenciales (diálogo de KDE) y GitHub rechazó la clave SSH probada. Pendiente: configurar el acceso, subir `main` e instalar `plan-usage`.
+- Comprobado con `claude plugin list`: `learning-with-brain` y `plugin-with-brain` instalados de nuevo.
+- Añadido el mod `plugins/Plan-Usage` (solo Claude): barras de uso de 5 horas y semanal, y comando `/uso`. El generador admite ahora plugins exclusivos de Claude.
+- Verificación: `claude plugin validate` aprobó (aviso: sin icono); `claude plugin test` 1/1; `claude -p --plugin-dir` mostró con `/uso` datos reales y hora local. Aspecto de las barras en la app: sin comprobar.
+- El usuario confirmó que `creator-skill`, subida a mano, ya aparece en su cuenta.
+- El usuario reporta que la app de Claude no muestra la skill personal. Creado `creator-skill.zip` en Descargas para subirla a mano (contenido listado y correcto; subida pendiente).
+- Enlazada `creator-skill` en `~/.claude/skills/` y generalizada su descripción. Verificación: `claude -p` fuera del repositorio la listó y la invocó. Sin comprobar en la pestaña Skills de la app.
+- Marketplace `plugins-ia` registrado de nuevo desde Git; la app ofrece «Agregar a esta computadora» (captura del usuario). Plugins aún sin instalar según `claude plugin list`.
+- Quitado de Claude Code el marketplace local `plugins-ia` y sus dos plugins (en la app salían como «Agregado» y seguían locales).
+- Verificación: `claude plugin list` y la configuración de Claude ya no los incluyen; la configuración de Codex los conserva.
+- Pendiente: reiniciar la app y añadirlos desde la cuenta; sin comprobar.
+- Enlazada `.claude/skills/creator-skill` a la skill de `.agents/` (una sola copia).
+- Verificación: sesión nueva `claude -p` (CLI 2.1.332) la listó y la invocó al pedir «prueba creator-skill».
+- Comprobado: Codex ya usa `plugins-ia` desde Git; Claude Code también, pero con instalación local en este equipo. Falta añadirlo a la cuenta de Claude.
 - Añadida `.agents/skills/creator-skill/` como prueba local de detección, sin plugin.
 - Creada `llm-wiki/` y enlazada desde las instrucciones del proyecto.
 - Verificación: `quick_validate.py` aprobó la skill; `git diff --check` sin errores.

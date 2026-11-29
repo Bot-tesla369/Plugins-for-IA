@@ -4,6 +4,9 @@
 Escribe dos catálogos a partir de las mismas carpetas:
 - ChatGPT y Codex: .agents/plugins/marketplace.json
 - Claude: .claude-plugin/marketplace.json y .claude-plugin/plugin.json en cada plugin
+
+Una carpeta que solo tiene .claude-plugin/plugin.json (por ejemplo, un mod) es
+exclusiva de Claude y no entra en el catálogo de ChatGPT y Codex.
 """
 import json
 from pathlib import Path
@@ -45,8 +48,11 @@ def main():
         manifiesto = carpeta / "plugin.json"
         if not manifiesto.is_file():
             manifiesto = carpeta / ".codex-plugin" / "plugin.json"
+        solo_claude = not manifiesto.is_file()
+        if solo_claude:
+            manifiesto = carpeta / ".claude-plugin" / "plugin.json"
         if not manifiesto.is_file():
-            raise ValueError(f"Falta plugin.json o .codex-plugin/plugin.json en {carpeta.name}")
+            raise ValueError(f"Falta un manifiesto plugin.json en {carpeta.name}")
         datos = json.loads(manifiesto.read_text(encoding="utf-8"))
         nombre = datos.get("name")
         if not isinstance(nombre, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", nombre):
@@ -55,12 +61,13 @@ def main():
             raise ValueError(f"Nombre de plugin duplicado: {nombre}")
         nombres.add(nombre)
         ruta = "./" + carpeta.relative_to(ROOT).as_posix()
-        entradas.append({
-            "name": nombre,
-            "source": {"source": "local", "path": ruta},
-            "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
-            "category": "Productivity",
-        })
+        if not solo_claude:
+            entradas.append({
+                "name": nombre,
+                "source": {"source": "local", "path": ruta},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                "category": "Productivity",
+            })
 
         entrada_claude = {"name": nombre, "source": ruta}
         if "description" in datos:
@@ -84,7 +91,7 @@ def main():
         "description": "Catálogo personal de plugins para IA.",
         "plugins": entradas_claude,
     }))
-    print(f"Catálogos actualizados: {len(entradas)} plugins.")
+    print(f"Catálogos actualizados: {len(entradas_claude)} en Claude, {len(entradas)} en ChatGPT y Codex.")
     print(f"  ChatGPT y Codex: {CATALOGO}")
     print(f"  Claude:          {CATALOGO_CLAUDE}")
 

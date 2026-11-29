@@ -1,9 +1,9 @@
 ---
 name: creator-skill
-description: Comprobar la detección de una skill local cuando el usuario pida probar creator-skill o verificar su activación en este repositorio.
+description: Comprobar la detección de una skill suelta cuando el usuario pida probar creator-skill o verificar su activación.
 ---
 
-# 🧪 Prueba de skill local
+# 🧪 Prueba de skill suelta
 
 Responde «Skill creator-skill leída» e indica la ruta de este SKILL.md.
 Aclara que esta prueba confirma su lectura, pero no su disponibilidad en otros proyectos o dispositivos.

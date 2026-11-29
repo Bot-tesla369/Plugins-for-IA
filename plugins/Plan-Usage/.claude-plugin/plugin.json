@@ -1,0 +1,10 @@
+{
+  "name": "plan-usage",
+  "version": "0.1.0",
+  "description": "Muestra en Claude Code cuánto se ha consumido de los límites de 5 horas y semanal del plan, y cuándo se restablecen.",
+  "author": {
+    "name": "Bot-tesla369"
+  },
+  "license": "UNLICENSED",
+  "types": "./types/index.d.ts"
+}
