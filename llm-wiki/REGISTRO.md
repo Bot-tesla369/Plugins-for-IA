@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- Acceso a GitHub configurado por el usuario con `gh` (resuelve el push pendiente). `main` subido en `8c39b1d`.
+- Instalado `plan-usage@plugins-ia` 0.1.0 desde GitHub. Verificación: en una sesión nueva `claude -p`, `/uso` devolvió datos reales. Barras en la app: sin comprobar.
 - `git push` sin completar: HTTPS pide credenciales (diálogo de KDE) y GitHub rechazó la clave SSH probada. Pendiente: configurar el acceso, subir `main` e instalar `plan-usage`.
 - Comprobado con `claude plugin list`: `learning-with-brain` y `plugin-with-brain` instalados de nuevo.
 - Añadido el mod `plugins/Plan-Usage` (solo Claude): barras de uso de 5 horas y semanal, y comando `/uso`. El generador admite ahora plugins exclusivos de Claude.
