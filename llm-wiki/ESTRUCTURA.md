@@ -1,33 +1,30 @@
 # 🗂️ Estructura y cuidados
 
-Análisis del 2026-11-29 sobre el commit `18f5174`. Las comprobaciones están en el [Registro](REGISTRO.md).
+Actualizado el 2026-11-29: repositorio solo para Codex. Las comprobaciones están en el [Registro](REGISTRO.md).
 
 ## Mapa
 
 ```txt
 .
+├── .gitignore                        Excluye dictionary.csv y temporales
 ├── AGENTS.md                         Instrucciones: consultar y mantener esta wiki
 ├── README.md                         Guía de uso, instalación y actualización
 ├── .agents/
-│   ├── plugins/marketplace.json      Catálogo ChatGPT/Codex (generado)
-│   └── skills/creator-skill/         Skill suelta de prueba (copia única)
-├── .claude/skills/creator-skill      Enlace simbólico a la anterior
-├── .claude-plugin/marketplace.json   Catálogo Claude (generado)
+│   ├── plugins/marketplace.json      Catálogo de Codex (generado)
+│   └── skills/creator-skill/         Skill suelta de prueba
 ├── llm-wiki/                         Continuidad del proyecto
 ├── plugins/
 │   ├── Learning-with-Brain/          Vocabulario y Anki: skills, Python, diccionarios
-│   ├── Plan-Usage/                   Mod de Claude Code (TypeScript/TSX)
 │   └── Plugin-with-Brain/            Diseño de plugins, skills y agentes: solo Markdown
-└── scripts/actualizar_catalogo.py    Genera catálogos y manifiestos de Claude
+└── scripts/actualizar_catalogo.py    Genera el catálogo
 ```
 
 ## Plugins
 
-| Plugin | Versión | Plataformas en el catálogo | Contenido | Comprobación local |
+| Plugin | Versión | Manifiestos | Contenido | Pruebas |
 | --- | --- | --- | --- | --- |
-| `learning-with-brain` | 0.2.0 | Claude, ChatGPT y Codex | 4 skills, 2 scripts | `unittest` |
-| `plugin-with-brain` | 0.1.1 | Claude, ChatGPT y Codex | 4 skills | `claude plugin validate` |
-| `plan-usage` | 0.1.0 | Solo Claude Code | 1 mod, comando `/uso` | `claude plugin test` |
+| `learning-with-brain` | 0.2.0 | `plugin.json` | 4 skills, 2 scripts | `unittest` |
+| `plugin-with-brain` | 0.1.1 | `plugin.json` y `.codex-plugin/` | 4 skills | Sin pruebas propias |
 
 - Learning: `chat-vocabulary`, `film-vocabulary` (también canciones) y `book-vocabulary` preparan el material; `prepare-anki-cards` concentra exclusión, conteo, traducción y CSV.
 - Plugin with Brain: `analyze-sources`, `skill`, `agents` y `plugin`.
@@ -35,8 +32,8 @@ Análisis del 2026-11-29 sobre el commit `18f5174`. Las comprobaciones están en
 ## Cambiar un plugin
 
 ```txt
-[Editar] → ¿Cambia lo que recibe quien lo instala?
-           ├── Sí → [Subir version] → [Generador] → [Probar] → [Commit y push] → [Actualizar en cada app]
+[Editar] → ¿Cambia el comportamiento?
+           ├── Sí → [Subir version] → [Generador] → [Probar] → [Commit y push] → [Actualizar en Codex]
            └── No → [Probar] → [Commit y push]
 ```
 
@@ -50,24 +47,17 @@ python3 scripts/actualizar_catalogo.py
 (cd plugins/Learning-with-Brain && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests)
 ```
 
-```bash
-claude plugin test plugins/Plan-Usage
-```
-
-```bash
-claude plugin validate .
-```
+Para probar la carga sin tocar la configuración propia, usar el CLI de Codex con un `CODEX_HOME` temporal: añadir la carpeta como marketplace e instalar cada plugin.
 
 ## ⚠️ A tener en cuenta
 
-### Manifiestos y catálogos
+### Manifiestos y catálogo
 
-- No editar a mano los dos `marketplace.json`: el generador los reemplaza.
-- Fuente de cada manifiesto: `plugin.json` en la raíz; si falta, `.codex-plugin/plugin.json`; si faltan ambos, `.claude-plugin/plugin.json` (plugin solo de Claude).
-- El generador copia a `.claude-plugin/` solo `name`, `version`, `description` y `license`. Borrar un campo en el origen no lo borra en la copia.
-- No sincroniza `.codex-plugin/`. En Plugin with Brain la versión se cambia a mano en `plugin.json`, `.codex-plugin/plugin.json` y su README.
+- No editar a mano `marketplace.json`: el generador lo reemplaza.
+- Fuente de cada manifiesto: `plugin.json` en la raíz; si falta, `.codex-plugin/plugin.json`.
+- El generador no sincroniza manifiestos. En Plugin with Brain la versión se cambia a mano en `plugin.json`, `.codex-plugin/plugin.json` y su README.
 - Toda carpeta visible de `plugins/` necesita manifiesto; una sola inválida detiene toda la generación.
-- La categoría (`Productivity`), el nombre del marketplace y el propietario están fijos en el script.
+- La categoría (`Productivity`) y el nombre del marketplace están fijos en el script.
 - Renombrar un plugin o una skill rompe instalaciones y enlaces; `film-vocabulary` conserva su nombre a propósito.
 
 ### Diccionarios (Learning with Brain)
@@ -83,21 +73,14 @@ claude plugin validate .
 ### Repositorio público
 
 - Todo lo subido es visible, incluida esta wiki: sin credenciales ni datos personales.
-- No hay licencia general. `plugin-with-brain` y `plan-usage` declaran `UNLICENSED`; `learning-with-brain` no declara ninguna.
-- No hay `.gitignore` ni integración continua: revisar `git status` antes de cada commit y ejecutar las pruebas a mano.
+- No hay licencia general. `plugin-with-brain` declara `UNLICENSED`; `learning-with-brain` no declara ninguna.
+- `.gitignore` excluye `dictionary.csv` y temporales; no cubre otros datos personales. Revisar `git status` antes de cada commit.
+- No hay integración continua: ejecutar las pruebas a mano.
 - El README principal usa una ruta absoluta local; en otro equipo hay que cambiarla.
-
-### Skills sueltas y mod
-
-- La skill se edita solo en `.agents/skills/`. El enlace de `.claude/skills/` es relativo; el enlace personal en `~/.claude/skills/` es absoluto y se rompe al mover el repositorio.
-- En Windows, Git puede dejar el enlace como un archivo de texto si los enlaces simbólicos están desactivados.
-- `creator-skill` aparece duplicada en Claude (local y subida a la cuenta); la copia subida no se actualiza sola.
-- `plan-usage` depende de la API de mods de Claude Code: volver a probarlo tras actualizar Claude Code.
+- Lo retirado del repositorio sigue visible en el historial de Git.
 
 ## Desajustes detectados (sin corregir)
 
 | Dónde | Desajuste |
 | --- | --- |
-| [README de Learning](../plugins/Learning-with-Brain/README.md) | Su índice cita `.codex-plugin/plugin.json`, que no existe, y omite `.claude-plugin/`. Requisitos e instalación solo mencionan Codex. |
-| [README de Plugin with Brain](../plugins/Plugin-with-Brain/README.md) | Su índice omite `.claude-plugin/`. |
-| Manifiestos de Learning | Sin campo `license`. |
+| Manifiestos de Learning | Sin campo `license`; falta decidir cuál. Incluye datos con licencias propias. |

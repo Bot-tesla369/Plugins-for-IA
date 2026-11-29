@@ -2,6 +2,11 @@
 
 ## 2026-11-29
 
+- Repositorio solo para Codex, a petición del usuario (publicar para Claude vía GitHub no le resultaba práctico sin pasar por la comunidad). Retirados `.claude-plugin/`, `.claude/`, los manifiestos de Claude y el mod `Plan-Usage`; adaptados generador, README, `.gitignore` y wiki. Se conserva el crédito de colaboradores.
+- Verificación: Codex CLI 0.171.0-alpha.13.2 con `CODEX_HOME` temporal, sobre una copia, instaló ambos plugins (8 skills) y las listó junto a `creator-skill` en `debug prompt-input`; 5/5 pruebas de Python; generador sin cambios en el catálogo. Sin probar en un chat.
+- Sin tocar en este equipo: la instalación de `plugins-ia` en Claude Code ni el enlace personal de `creator-skill`.
+- Corregidos los README de Learning y Plugin with Brain (índices, requisitos e instalación) y añadido `.gitignore`. Sin subir versiones: solo cambia documentación. Pendiente: licencia de Learning.
+- Verificación: 12 enlaces locales sin roturas; `claude plugin validate` aprobó ambos plugins; generador sin cambios (en una copia); `.gitignore` no excluye archivos versionados.
 - Añadido [ESTRUCTURA.md](ESTRUCTURA.md): mapa, flujo de cambios, cuidados y desajustes sin corregir.
 - Verificación sobre `18f5174`: 5/5 pruebas de Python y 1/1 de `plan-usage` (en una copia); generador sin cambios en los catálogos; `claude plugin validate` aprobó los tres plugins y el marketplace; 8 SHA-256 de diccionarios coinciden; `claude plugin list` muestra los tres habilitados. Repositorio público. Codex y las apps: sin comprobar.
 - Acceso a GitHub configurado por el usuario con `gh` (resuelve el push pendiente). `main` subido en `8c39b1d`.

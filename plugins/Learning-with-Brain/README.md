@@ -30,7 +30,7 @@ Two resources have different roles:
 
 ## 4. Installation and use
 
-Register this directory in your local plugin marketplace and select **Learning with Brain**. You can also ask Codex to follow a skill directly from the checkout. Updating this checkout does not automatically replace an installed cached copy; use your host's plugin update or reinstall mechanism to load this version.
+Add the `Bot-tesla369/Plugins-for-IA` marketplace in Codex and install **Learning with Brain**; the [repository guide](https://github.com/Bot-tesla369/Plugins-for-IA#readme) (in Spanish) explains the steps. You can also ask Codex to follow a skill directly from the checkout. Updating this checkout does not automatically replace an installed cached copy; use your host's plugin update or reinstall mechanism to load this version.
 
 1. Open your study project. Keep its UTF-8 `dictionary.csv` in the project root, with one English column named `English`, `Front`, `Word`, `Palabra`, `Inglés`, or `Ingles`. Every nonempty entry in that column is excluded across decks.
 2. Supply your material and any scope limits. For example: “Extract useful vocabulary from these song lyrics, check my project inventory, consult the bundled dictionaries, and prepare an Anki CSV.”
@@ -69,7 +69,6 @@ Bundled FreeDict/WikDict English–Spanish is CC BY-SA 3.0; FreeDict/Ergane Span
 Learning-with-Brain/
 ├── README.md
 ├── plugin.json
-├── .codex-plugin/plugin.json
 ├── dictionaries/                 # Sources, TXT previews, PDF, licenses, manifest
 ├── skills/
 │   ├── chat-vocabulary/SKILL.md

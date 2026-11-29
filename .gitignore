@@ -1,0 +1,10 @@
+# Inventario personal de vocabulario: no se publica
+dictionary.csv
+
+# Temporales
+__pycache__/
+*.py[cod]
+*.json.tmp
+
+# Carpetas de Dolphin
+.directory
