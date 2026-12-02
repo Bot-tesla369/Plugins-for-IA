@@ -77,7 +77,6 @@ Para probar la carga sin tocar la configuración propia, usar el CLI de Codex co
 - No hay licencia general. `plugin-with-brain` declara `UNLICENSED`; `learning-with-brain` no declara ninguna.
 - `.gitignore` excluye `dictionary.csv` y temporales; no cubre otros datos personales. Revisar `git status` antes de cada commit.
 - No hay integración continua: ejecutar las pruebas a mano.
-- El README principal usa una ruta absoluta local; en otro equipo hay que cambiarla.
 - Lo retirado del repositorio sigue visible en el historial de Git.
 
 ## Desajustes detectados (sin corregir)

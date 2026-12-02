@@ -4,6 +4,7 @@
 
 - Reemplazada la prueba de creator-skill por un flujo de autoría y añadidas new-project y prompt-generator. Actualizadas las instrucciones, la wiki y los créditos de Gemini.
 - Verificación en la rama: 3/3 skills aprobadas por ambos validadores, 14 casos del script, 44 enlaces locales, 5 pruebas de Learning with Brain y catálogo JSON regenerado sin diferencias. Codex CLI descubre las tres skills. Activación con peticiones naturales pendiente.
+- Sustituidas las rutas personales por instrucciones portables y conservado el alias del mantenedor. Verificación: 57 archivos de texto versionados revisados y catálogo reproducido sin diferencias.
 
 ## 2026-11-29
 

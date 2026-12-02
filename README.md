@@ -33,14 +33,8 @@ y vuelve a añadir el marketplace con uno de los dos formatos anteriores.
 
 ### Desde la carpeta local
 
-En la misma ventana, usa como origen:
-
-```text
-/home/danielromero/GitHip/Plugins for IA/
-```
-
-No hace falta introducir credenciales para leer una carpeta local. Esta opción usa
-los archivos locales; no descarga las actualizaciones de GitHub.
+En la misma ventana, selecciona como origen la carpeta raíz de tu copia del
+repositorio. Esta opción lee los archivos de esa carpeta.
 
 Después de añadir la fuente, elige e instala los plugins que quieras utilizar.
 Añadir el marketplace no instala automáticamente todos sus plugins.
@@ -78,10 +72,9 @@ En Dolphin, pulsa Ctrl+H para ver las carpetas ocultas `.agents` y `.codex-plugi
 2. Cada carpeta debe contener `plugin.json` o `.codex-plugin/plugin.json`.
    Si existen ambos, el generador lee primero el manifiesto raíz.
 3. El campo `name` debe ser único, en minúsculas y separado por guiones.
-4. Ejecuta:
+4. Desde la raíz del repositorio, ejecuta el generador.
 
 ```bash
-cd "/home/danielromero/GitHip/Plugins for IA"
 python3 scripts/actualizar_catalogo.py
 ```
 
@@ -109,7 +102,7 @@ Cada plugin o servicio conectado puede tener sus propios requisitos de acceso.
 
 ## Colaboradores y asistencia de IA
 
-Proyecto mantenido por [Bot-tesla369](https://github.com/Bot-tesla369), con
+Proyecto mantenido por `Bot-tesla369`, con
 asistencia de **Claude (Anthropic)**, **Codex (OpenAI)** y **Gemini (Google)**.
 La asistencia se acredita en los commits correspondientes mediante `Co-authored-by`.
 
