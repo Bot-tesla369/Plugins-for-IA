@@ -1,6 +1,6 @@
 # 🗂️ Estructura y cuidados
 
-Actualizado el 2026-11-29: repositorio solo para Codex. Las comprobaciones están en el [Registro](REGISTRO.md).
+El marketplace está orientado a Codex. Las comprobaciones están en el [Registro](REGISTRO.md).
 
 ## Mapa
 
@@ -8,10 +8,11 @@ Actualizado el 2026-11-29: repositorio solo para Codex. Las comprobaciones está
 .
 ├── .gitignore                        Excluye dictionary.csv y temporales
 ├── AGENTS.md                         Instrucciones: consultar y mantener esta wiki
+├── CLAUDE.md                         Importa las instrucciones compartidas
 ├── README.md                         Guía de uso, instalación y actualización
 ├── .agents/
 │   ├── plugins/marketplace.json      Catálogo de Codex (generado)
-│   └── skills/creator-skill/         Skill suelta de prueba
+│   └── skills/                       Skills sueltas del repositorio
 ├── llm-wiki/                         Continuidad del proyecto
 ├── plugins/
 │   ├── Learning-with-Brain/          Vocabulario y Anki: skills, Python, diccionarios

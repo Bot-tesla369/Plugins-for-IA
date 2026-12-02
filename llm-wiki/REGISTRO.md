@@ -1,5 +1,10 @@
 # 📝 Registro
 
+## 2026-12-01
+
+- Reemplazada la prueba de creator-skill por un flujo de autoría y añadidas new-project y prompt-generator. Actualizadas las instrucciones, la wiki y los créditos de Gemini.
+- Verificación en la rama: 3/3 skills aprobadas por ambos validadores, 14 casos del script, 44 enlaces locales, 5 pruebas de Learning with Brain y catálogo JSON regenerado sin diferencias. Codex CLI descubre las tres skills. Activación con peticiones naturales pendiente.
+
 ## 2026-11-29
 
 - Repositorio solo para Codex, a petición del usuario (publicar para Claude vía GitHub no le resultaba práctico sin pasar por la comunidad). Retirados `.claude-plugin/`, `.claude/`, los manifiestos de Claude y el mod `Plan-Usage`; adaptados generador, README, `.gitignore` y wiki. Se conserva el crédito de colaboradores.

@@ -48,7 +48,15 @@ Añadir el marketplace no instala automáticamente todos sus plugins.
 ## Skills sueltas (sin plugin)
 
 Cada skill se escribe una sola vez en `.agents/skills/<nombre>/`. Codex las lee al
-trabajar dentro de este repositorio.
+trabajar dentro de este repositorio. El catálogo instala los plugins de la tabla anterior.
+
+| Skill | Cuándo usarla |
+| --- | --- |
+| [`creator-skill`](.agents/skills/creator-skill/SKILL.md) | Crear una skill, mejorarla o revisar su `SKILL.md`. |
+| [`new-project`](.agents/skills/new-project/SKILL.md) | Inicializar las instrucciones y la continuidad de un proyecto nuevo. |
+| [`prompt-generator`](.agents/skills/prompt-generator/SKILL.md) | Redactar o mejorar un prompt para otro agente. |
+
+Para invocar una explícitamente en Codex, usa su nombre con `$`, por ejemplo `$new-project`.
 
 ## Estructura
 
@@ -102,9 +110,8 @@ Cada plugin o servicio conectado puede tener sus propios requisitos de acceso.
 ## Colaboradores y asistencia de IA
 
 Proyecto mantenido por [Bot-tesla369](https://github.com/Bot-tesla369), con
-contribuciones asistidas por **Claude (Anthropic)** y **Codex (OpenAI)**.
-La asistencia de IA se acredita en los commits correspondientes mediante
-`Co-Authored-By`.
+asistencia de **Claude (Anthropic)**, **Codex (OpenAI)** y **Gemini (Google)**.
+La asistencia se acredita en los commits correspondientes mediante `Co-authored-by`.
 
 ## Licencias
 
@@ -114,6 +121,5 @@ Que el repositorio sea público no otorga por sí solo una licencia general sobr
 ## Documentación
 
 - [Continuidad del proyecto](llm-wiki/README.md)
-- [Skill local de prueba](.agents/skills/creator-skill/SKILL.md): prueba de descubrimiento local; no forma parte del marketplace.
 - [Crear y mantener un marketplace](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
 - [Registrar y actualizar fuentes](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
