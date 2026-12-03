@@ -1,5 +1,11 @@
 # 📝 Registro
 
+## 2026-12-03
+
+- Añadidos tres plugins de desarrollo Android APK (`Android-APK-Forge`, `Android-System-Roles` y `AMOLED-Compose-Kit`, todos en `0.1.0` con manifiesto dual `plugin.json` + `.codex-plugin/plugin.json`) y cuatro skills sueltas en `.agents/skills/` (`adb-device-inspector`, `android-unit-test-runner`, `apk-release-rebrand`, `llm-wiki-sync`).
+- Regenerado `.agents/plugins/marketplace.json` con `scripts/actualizar_catalogo.py` (5 plugins) y actualizados `README.md`, `llm-wiki/ESTADO.md`, `llm-wiki/ESTRUCTURA.md` y `llm-wiki/DECISIONES.md`.
+- Verificación: 5/5 pruebas unitarias de `Android-APK-Forge` (`tests/test_cli.py`), 5/5 pruebas de `Learning-with-Brain`, ejecución real de `android_doctor.py` y `apk_inspect.py` sobre un proyecto y APK release existentes (`aapt2`, `apksigner` y `zipalign` OK), y comprobación sin rutas personales en los archivos nuevos. Pendiente: prueba de activación automática en un chat nuevo de Codex y revisión del PR hacia `main`.
+
 ## 2026-12-01
 
 - Reemplazada la prueba de creator-skill por un flujo de autoría y añadidas new-project y prompt-generator. Actualizadas las instrucciones, la wiki y los créditos de Gemini.
@@ -8,6 +14,7 @@
 
 ## 2026-11-29
 
+- Quitado el marketplace `plugins-ia` de Claude Code en este equipo, a petición del usuario. Verificación: ya no aparece en `claude plugin marketplace list` ni en la configuración de Claude; la de Codex no cambió (mismo SHA-256). El enlace personal de `creator-skill` se conserva.
 - Repositorio solo para Codex, a petición del usuario (publicar para Claude vía GitHub no le resultaba práctico sin pasar por la comunidad). Retirados `.claude-plugin/`, `.claude/`, los manifiestos de Claude y el mod `Plan-Usage`; adaptados generador, README, `.gitignore` y wiki. Se conserva el crédito de colaboradores.
 - Verificación: Codex CLI 0.171.0-alpha.13.2 con `CODEX_HOME` temporal, sobre una copia, instaló ambos plugins (8 skills) y las listó junto a `creator-skill` en `debug prompt-input`; 5/5 pruebas de Python; generador sin cambios en el catálogo. Sin probar en un chat.
 - Sin tocar en este equipo: la instalación de `plugins-ia` en Claude Code ni el enlace personal de `creator-skill`.

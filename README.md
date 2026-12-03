@@ -6,6 +6,9 @@ Catálogo personal de plugins para Codex, mantenido en un único repositorio.
 
 | Plugin | Finalidad |
 | --- | --- |
+| AMOLED Compose Kit | Sistema de diseño AMOLED negro/carmesí para Jetpack Compose Material 3, revisión de UI/accesibilidad e iconos adaptativos. |
+| Android APK Forge | Diagnóstico de toolchain Android, scaffolding Kotlin/Compose, auditoría API 34–36/HyperOS, compilación R8 y verificación binaria de APKs. |
+| Android System Roles | Implementación y depuración de roles de sistema (`ROLE_DIALER`, `ROLE_SMS`, `InCallService`, FGS `CallStyle`, overlays y proveedores locales). |
 | Learning with Brain | Seleccionar vocabulario en inglés, consultar diccionarios incluidos y preparar tarjetas de Anki. |
 | Plugin with Brain | Diseñar, revisar y mejorar plugins, habilidades e instrucciones para agentes de IA. |
 
@@ -46,7 +49,11 @@ trabajar dentro de este repositorio. El catálogo instala los plugins de la tabl
 
 | Skill | Cuándo usarla |
 | --- | --- |
+| [`adb-device-inspector`](.agents/skills/adb-device-inspector/SKILL.md) | Inspeccionar en solo lectura dispositivos/emuladores Android vía ADB (SDK, HyperOS, roles y logcat filtrado). |
+| [`android-unit-test-runner`](.agents/skills/android-unit-test-runner/SKILL.md) | Diseñar y ejecutar pruebas unitarias JUnit JVM para lógica pura Android antes del build release. |
+| [`apk-release-rebrand`](.agents/skills/apk-release-rebrand/SKILL.md) | Renombrar de forma atómica el nombre visible y el artefacto `.apk` conservando el `applicationId`. |
 | [`creator-skill`](.agents/skills/creator-skill/SKILL.md) | Crear una skill, mejorarla o revisar su `SKILL.md`. |
+| [`llm-wiki-sync`](.agents/skills/llm-wiki-sync/SKILL.md) | Sincronizar `llm-wiki/` y notas de entrega con metadatos verificados del APK y resultados de pruebas. |
 | [`new-project`](.agents/skills/new-project/SKILL.md) | Inicializar las instrucciones y la continuidad de un proyecto nuevo. |
 | [`prompt-generator`](.agents/skills/prompt-generator/SKILL.md) | Redactar o mejorar un prompt para otro agente. |
 

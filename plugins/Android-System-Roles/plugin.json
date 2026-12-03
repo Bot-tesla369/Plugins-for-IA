@@ -1,0 +1,15 @@
+{
+  "name": "android-system-roles",
+  "version": "0.1.0",
+  "description": "Implement and debug Android system roles and services: ROLE_DIALER, InCallService, CallStyle Foreground Services, TYPE_APPLICATION_OVERLAY floating windows, ROLE_SMS, Dual-SIM, and local ContentProviders.",
+  "license": "UNLICENSED",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Android System Roles",
+        "shortDescription": "Dialer, SMS, FGS, and overlay roles",
+        "longDescription": "Build and audit Android system-role applications (ROLE_DIALER, ROLE_SMS, InCallService, CallStyle FGS, floating overlays, Dual-SIM telephony, and local Contacts/CallLog providers)."
+      }
+    }
+  }
+}

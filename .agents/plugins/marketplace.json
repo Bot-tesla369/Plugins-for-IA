@@ -2,6 +2,42 @@
   "name": "plugins-ia",
   "plugins": [
     {
+      "name": "amoled-compose-kit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/AMOLED-Compose-Kit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "android-apk-forge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/Android-APK-Forge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "android-system-roles",
+      "source": {
+        "source": "local",
+        "path": "./plugins/Android-System-Roles"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "learning-with-brain",
       "source": {
         "source": "local",

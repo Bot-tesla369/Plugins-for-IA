@@ -15,6 +15,9 @@ El marketplace está orientado a Codex. Las comprobaciones están en el [Registr
 │   └── skills/                       Skills sueltas del repositorio
 ├── llm-wiki/                         Continuidad del proyecto
 ├── plugins/
+│   ├── AMOLED-Compose-Kit/           Diseño AMOLED Compose M3, revisión UI e iconos adaptativos
+│   ├── Android-APK-Forge/            Toolchain Android, auditoría API 34–36/HyperOS, scripts Python y tests
+│   ├── Android-System-Roles/         Roles de sistema (DIALER, SMS, InCallService, FGS, overlays)
 │   ├── Learning-with-Brain/          Vocabulario y Anki: skills, Python, diccionarios
 │   └── Plugin-with-Brain/            Diseño de plugins, skills y agentes: solo Markdown
 └── scripts/actualizar_catalogo.py    Genera el catálogo
@@ -24,9 +27,15 @@ El marketplace está orientado a Codex. Las comprobaciones están en el [Registr
 
 | Plugin | Versión | Manifiestos | Contenido | Pruebas |
 | --- | --- | --- | --- | --- |
+| `amoled-compose-kit` | 0.1.0 | `plugin.json` y `.codex-plugin/` | 3 skills, 1 referencia | Sin pruebas propias |
+| `android-apk-forge` | 0.1.0 | `plugin.json` y `.codex-plugin/` | 4 skills, 2 scripts, 1 referencia | `unittest` (`tests/test_cli.py`) |
+| `android-system-roles` | 0.1.0 | `plugin.json` y `.codex-plugin/` | 4 skills, 1 referencia | Sin pruebas propias |
 | `learning-with-brain` | 0.2.0 | `plugin.json` | 4 skills, 2 scripts | `unittest` |
 | `plugin-with-brain` | 0.1.1 | `plugin.json` y `.codex-plugin/` | 4 skills | Sin pruebas propias |
 
+- AMOLED Compose Kit: `amoled-theme-tokens`, `compose-review` y `adaptive-icon-generator`.
+- Android APK Forge: `android-doctor`, `apk-build-verify`, `android-compat-audit` y `apk-scaffold` (más `scripts/android_doctor.py` y `scripts/apk_inspect.py`).
+- Android System Roles: `telecom-dialer`, `overlay-floating-ui`, `system-notifications` y `telephony-sms-check`.
 - Learning: `chat-vocabulary`, `film-vocabulary` (también canciones) y `book-vocabulary` preparan el material; `prepare-anki-cards` concentra exclusión, conteo, traducción y CSV.
 - Plugin with Brain: `analyze-sources`, `skill`, `agents` y `plugin`.
 
