@@ -1,6 +1,12 @@
 # 🛠️ Plugins for IA
 
-Colección de skills para Codex. Edita las fuentes en `Plugins for IA/.agents/skills/` y encuentra un ZIP por skill en `Plugins for IA/skills/`.
+Skills para Claude Code (CLI), Claude Desktop y Codex, mantenidas en Fedora Linux + KDE Plasma.
+
+| Dónde | Ruta |
+| --- | --- |
+| Fuentes editables | `Plugins for IA/.agents/skills/<skill>/` |
+| ZIP para subir o actualizar | `Plugins for IA/skills/<skill>.zip` |
+| Instalación local de Claude | `~/.claude/skills/<skill>` → enlace a la fuente |
 
 ## Skills disponibles
 
@@ -14,18 +20,36 @@ Colección de skills para Codex. Edita las fuentes en `Plugins for IA/.agents/sk
 | [`new-project`](.agents/skills/new-project/SKILL.md) | Preparar las instrucciones y la continuidad de un proyecto. | [Descargar](skills/new-project.zip) |
 | [`prompt-generator`](.agents/skills/prompt-generator/SKILL.md) | Redactar o mejorar un prompt para otro agente. | [Descargar](skills/prompt-generator.zip) |
 
-Abre el repositorio en Codex e invoca una skill por nombre, por ejemplo `$new-project`. Para llevarla a otro proyecto de Codex, extrae su carpeta completa en el directorio `.agents/skills/` del proyecto de destino.
+## Instalar
 
-## Regenerar los ZIP
+**Claude Code CLI y pestaña Code de Claude Desktop** (un enlace por skill; los cambios en la fuente se aplican al instante):
 
-Después de editar una skill, ejecuta desde la raíz del repositorio con Python 3.9 o posterior y Git.
+```bash
+cd "$HOME/GitHip/Plugins for IA" && for s in .agents/skills/*/; do ln -sfn "$PWD/$s" "$HOME/.claude/skills/$(basename "$s")"; done
+```
+
+Comprueba con `claude -p "lista tus skills"` en una sesión nueva. Invoca con `/nombre-de-la-skill` o pidiéndolo en lenguaje natural.
+
+**Chat de Claude Desktop / claude.ai**: Configuración → Capacidades → Skills → Subir skill → elige `skills/<skill>.zip`. Para actualizarla, borra la versión anterior y sube el ZIP nuevo. La app la sincroniza en `~/.claude/skills/synced/` (no editar a mano).
+
+**Codex**: abre el repositorio (lee `.agents/skills/`) e invoca con `$nombre-de-la-skill`. En otro proyecto, extrae el ZIP en su `.agents/skills/`.
+
+## Modificar una skill
+
+```bash
+cd "$HOME/GitHip/Plugins for IA"
+```
+
+```bash
+bash .agents/skills/creator-skill/scripts/validar_skill.sh .agents/skills/<skill>
+```
 
 ```bash
 python3 scripts/empaquetar_skills.py
 ```
 
-Cada ZIP incluye la carpeta de la skill con su `SKILL.md` y los recursos que Git reconoce bajo ella. Si retiras una skill, elimina también su ZIP correspondiente.
+Cada ZIP contiene la carpeta de la skill con los archivos que Git reconoce bajo ella (sin enlaces simbólicos). Si retiras una skill, borra su carpeta, su ZIP y su enlace en `~/.claude/skills/`.
 
-Las instrucciones de mantenimiento y la estructura están en la [Wiki](Wiki/README.md).
+Reglas de trabajo en [AGENTS.md](AGENTS.md); estructura e historial en la [Wiki](Wiki/README.md).
 
 Proyecto mantenido por `Bot-tesla369`, con asistencia de Claude, Codex y Gemini.

@@ -1,5 +1,11 @@
 # 📝 Registro
 
+## 2026-12-04 (Fedora KDE y Claude)
+
+- `AGENTS.md`, `README.md` y `Wiki/README.md` reescritos para Fedora KDE: tabla de rutas (fuentes en `.agents/skills/`, ZIP en `skills/`, enlaces en `~/.claude/skills/`), flujo editar → validar → empaquetar → enlazar → registrar → push, e instalación para Claude Code CLI, Claude Desktop y Codex.
+- Las siete skills enlazadas en `~/.claude/skills/<skill>` (antes solo `creator-skill`). `~/.claude/skills/synced/` queda sin tocar.
+- Verificación: 7/7 skills aprobadas por `validar_skill.sh`; `empaquetar_skills.py` regeneró los 7 ZIP sin diferencias en Git; `claude -p` (CLI 2.1.335) fuera del repositorio listó las 7; la pestaña Code de Claude Desktop las cargó en la sesión. Pendiente: subir los ZIP al chat de Claude Desktop (Configuración → Capacidades → Skills), que requiere hacerlo el usuario.
+
 ## 2026-12-04
 
 - El proyecto pasa a trabajar exclusivamente con las siete skills de `.agents/skills/`. Se retiran los plugins, el catálogo, su generador y `dist/`.
