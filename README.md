@@ -1,12 +1,13 @@
 # 🛠️ Plugins for IA
 
-Skills para Claude Code (CLI), Claude Desktop y Codex, mantenidas en Fedora Linux + KDE Plasma.
+Skills para Claude Code (CLI), Claude Desktop, Codex y Antigravity CLI, mantenidas en Fedora Linux + KDE Plasma.
 
 | Dónde | Ruta |
 | --- | --- |
 | Fuentes editables | `Plugins for IA/.agents/skills/<skill>/` |
 | ZIP para subir o actualizar | `Plugins for IA/skills/<skill>.zip` |
 | Instalación local de Claude | `~/.claude/skills/<skill>` → enlace a la fuente |
+| Instalación global de Antigravity CLI | `~/.gemini/config/skills/<skill>` → enlace a la fuente |
 
 ## Skills disponibles
 
@@ -34,6 +35,12 @@ Comprueba con `claude -p "lista tus skills"` en una sesión nueva. Invoca con `/
 
 **Codex**: abre el repositorio (lee `.agents/skills/`) e invoca con `$nombre-de-la-skill`. En otro proyecto, extrae el ZIP en su `.agents/skills/`.
 
+**Antigravity CLI (`agy`)**: dentro del repositorio lee `.agents/skills/` automáticamente. Para disponer de todas las skills de forma global en cualquier proyecto (un enlace por skill; los cambios en la fuente se aplican al instante):
+
+```bash
+cd "$HOME/GitHip/Plugins for IA" && for s in .agents/skills/*/; do name="$(basename "$s")"; ln -sfn "$PWD/.agents/skills/$name" "$HOME/.gemini/config/skills/$name"; done
+```
+
 ## Modificar una skill
 
 ```bash
@@ -48,7 +55,7 @@ bash .agents/skills/creator-skill/scripts/validar_skill.sh .agents/skills/<skill
 python3 scripts/empaquetar_skills.py
 ```
 
-Cada ZIP contiene la carpeta de la skill con los archivos que Git reconoce bajo ella (sin enlaces simbólicos). Si retiras una skill, borra su carpeta, su ZIP y su enlace en `~/.claude/skills/`.
+Cada ZIP contiene la carpeta de la skill con los archivos que Git reconoce bajo ella (sin enlaces simbólicos). Si retiras una skill, borra su carpeta, su ZIP y sus enlaces en `~/.claude/skills/` y `~/.gemini/config/skills/`.
 
 Reglas de trabajo en [AGENTS.md](AGENTS.md); estructura e historial en la [Wiki](Wiki/README.md).
 

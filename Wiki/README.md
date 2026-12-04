@@ -45,6 +45,10 @@ Solo dos archivos: este (estructura vigente) y el [Registro](REGISTRO.md) (una e
 └── skills/
     ├── <skill> → ~/GitHip/Plugins for IA/.agents/skills/<skill>   Claude Code CLI + Desktop (Code)
     └── synced/                         Skills de la cuenta (chat de Desktop): no tocar
+
+~/.gemini/config/
+└── skills/
+    └── <skill> → ~/GitHip/Plugins for IA/.agents/skills/<skill>   Antigravity CLI (global)
 ```
 
 ## Ciclo de una skill
@@ -55,5 +59,6 @@ Solo dos archivos: este (estructura vigente) y el [Registro](REGISTRO.md) (una e
 | Validar | raíz | `bash .agents/skills/creator-skill/scripts/validar_skill.sh .agents/skills/<skill>` |
 | Empaquetar | raíz | `python3 scripts/empaquetar_skills.py`; revisar con `unzip -l skills/<skill>.zip` |
 | CLI y Code | `~/.claude/skills/` | Enlace simbólico; no requiere reinstalar tras editar |
+| Antigravity CLI | `~/.gemini/config/skills/` | Enlace simbólico; no requiere reinstalar tras editar |
 | Chat de Desktop | Configuración → Capacidades → Skills | Subir `skills/<skill>.zip` (reemplazar la anterior) |
 | Publicar | GitHub `Bot-tesla369/Plugins-for-IA` | commit + `git push` (`gh` con llavero de KDE) |

@@ -1,5 +1,11 @@
 # 📝 Registro
 
+## 2026-12-04 (Antigravity CLI)
+
+- Enlazadas las siete skills de `.agents/skills/` en `~/.gemini/config/skills/<skill>` para Antigravity CLI (`agy`): reemplazadas las tres copias antiguas (`creator-skill`, `new-project`, `prompt-generator` del 2026-12-01, con `new-project` desactualizada) y añadidas las cuatro faltantes (`adb-device-inspector`, `android-unit-test-runner`, `apk-release-rebrand`, `llm-wiki-sync`).
+- Actualizados `AGENTS.md`, `README.md` y `Wiki/README.md` para documentar la instalación global y el ciclo de mantenimiento de enlaces en Antigravity CLI junto a Claude Code, Claude Desktop y Codex.
+- Verificación: 7/7 skills aprobadas por `validar_skill.sh`; `empaquetar_skills.py` confirmó los 7 ZIP al día sin diferencias; 7/7 enlaces en `~/.gemini/config/skills/` resuelven a su `SKILL.md`.
+
 ## 2026-12-04 (Fedora KDE y Claude)
 
 - `AGENTS.md`, `README.md` y `Wiki/README.md` reescritos para Fedora KDE: tabla de rutas (fuentes en `.agents/skills/`, ZIP en `skills/`, enlaces en `~/.claude/skills/`), flujo editar → validar → empaquetar → enlazar → registrar → push, e instalación para Claude Code CLI, Claude Desktop y Codex.
