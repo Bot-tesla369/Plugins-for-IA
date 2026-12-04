@@ -8,8 +8,8 @@
 
 {{herramientas, comandos comprobados y criterios de finalización}}
 
-## Memoria del proyecto (llm-wiki)
+## Wiki
 
-- Al empezar, lee el [índice](llm-wiki/README.md) y el [estado](llm-wiki/ESTADO.md).
-- Durante el trabajo, añade las decisiones técnicas relevantes a [Decisiones](llm-wiki/DECISIONES.md) con fecha y motivo.
-- Al terminar, actualiza el estado, añade al [Registro](llm-wiki/REGISTRO.md) los cambios y las verificaciones realizadas y enlaza las notas nuevas desde el índice.
+- Al empezar, consulta el [README de la Wiki](Wiki/README.md).
+- Al cerrar, actualiza el README si cambió el estado o la estructura y añade al [Registro](Wiki/REGISTRO.md) los cambios, decisiones y verificaciones relevantes.
+- Usa solo esos dos archivos en la Wiki. Si el proyecto ya tiene otra Wiki, ajusta las instrucciones a su estructura vigente.

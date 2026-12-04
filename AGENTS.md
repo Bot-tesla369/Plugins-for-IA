@@ -1,9 +1,5 @@
-# 🧭 Continuidad del proyecto
+# 🧭 Instrucciones del proyecto
 
-## Memoria del proyecto (llm-wiki)
-
-- Lee el [índice](llm-wiki/README.md) y el [estado](llm-wiki/ESTADO.md) al retomar el proyecto.
-- Añade decisiones técnicas relevantes a [Decisiones](llm-wiki/DECISIONES.md) con fecha y motivo.
-- Al cerrar, actualiza el estado si cambió, añade cambios y verificaciones al [Registro](llm-wiki/REGISTRO.md) y enlaza las notas nuevas en el índice.
-- Guarda las preferencias personales en la memoria privada del cliente cuando esté disponible.
-- No confundas la lectura manual de una skill con su detección automática.
+- Este repositorio se mantiene exclusivamente con skills. Edita sus fuentes en `.agents/skills/` y sus recursos dentro de la carpeta de cada skill.
+- Si cambias una skill, ejecuta `python3 scripts/empaquetar_skills.py` y comprueba su ZIP en `skills/`. Los ZIP se generan a partir de las fuentes.
+- Al retomar el proyecto, consulta la [Wiki](Wiki/README.md). Al cerrar, actualiza su README si cambia el funcionamiento o la estructura y añade al [Registro](Wiki/REGISTRO.md) los cambios, decisiones y verificaciones relevantes.
